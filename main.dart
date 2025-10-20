@@ -1,13 +1,6 @@
 import 'dart:io';
 
 class Calculator {
-  // Using a Map collection to link operators to their operation type
-  final Map<String, String> operations = {
-    '+': 'Addition',
-    '-': 'Subtraction',
-    '*': 'Multiplication',
-    '/': 'Division'
-  };
 
   // Function to perform the calculation
   double? calculate(double a, double b, String op) {
@@ -25,69 +18,59 @@ class Calculator {
         throw Exception('Invalid operator!');
     }
   }
-
-  // Function to check if the numbers are within two-digit range
-  bool isTwoDigit(double number) => number.abs() <= 99;
 }
 
 void main() async {
-  // Demonstrating Futures & async/await
+  //Demonstrating Futures & async/await
   await Future.delayed(Duration(milliseconds: 300));
-  print('=== Simple Dart Calculator ===');
 
-  Calculator calc = Calculator();
+  print(' Simple Dart Calculator ');
+  print('Type "x" anytime to quit.\n');
 
-  try {
-    stdout.write('Enter your calculation (example: 7 + 5): ');
-    String? input = stdin.readLineSync();
+bool x = true;
+  while (x) {
+    Calculator calc = Calculator();
 
-    // NULL SAFETY: handle null input
-    if (input == null || input.isEmpty) {
-      print('No input provided!');
+    stdout.write('Enter your first number (or x to quit): ');
+    String? num1Input = stdin.readLineSync();
+    x = false;
+    if (num1Input?.toLowerCase() == 'x') {
+      print('Exiting calculator.');
       return;
     }
 
-    // Split input into parts (e.g., "7 + 5" → ["7", "+", "5"])
-    List<String> parts = input.split(' ');
-
-    // CONTROL STRUCTURES
-    if (parts.length != 3) {
-      print('Invalid format! Use: number operator number');
+    stdout.write('Enter your second number (or x to quit): ');
+    String? num2Input = stdin.readLineSync();
+    if (num2Input?.toLowerCase() == 'x') {
+      print('Exiting calculator.');
       return;
     }
 
-    // VARIABLES & DATA TYPES
-    double num1 = double.parse(parts[0]);
-    String op = parts[1];
-    double num2 = double.parse(parts[2]);
-
-    // Null-aware operator example
-    op = op ?? '+';
-
-    // Check two-digit limit
-    if (!calc.isTwoDigit(num1) || !calc.isTwoDigit(num2)) {
-      print('Error: Only two-digit numbers are allowed!');
+    stdout.write('Enter operator (or x to quit): ');
+    String? opInput = stdin.readLineSync();
+    if (opInput?.toLowerCase() == 'x') {
+      print('Exiting calculator.');
       return;
     }
+
+
+    // NULL SAFETY: handle null or empty input for all parts
+    if (num1Input == null || num1Input.isEmpty ||
+        opInput == null || opInput.isEmpty ||
+        num2Input == null || num2Input.isEmpty) {
+        print('Invalid input! Please provide all number and operator.');
+
+        continue;
+    }
+
+    // VARIABLES & DATA TYPES: Parse string inputs to doubles
+    double parsedNum1 = double.parse(num1Input);
+    double parsedNum2 = double.parse(num2Input);
+    String operator = opInput;
+
 
     // Call the calculate function
-    double? result = calc.calculate(num1, num2, op);
-
-    // SPREAD OPERATOR example: adding result to a list of past results
-    List<double> results = [result!];
-    List<double> previousResults = [10.0, 20.0];
-    List<double> allResults = [...previousResults, ...results];
-
-    print('Result: $num1 $op $num2 = $result');
-    print('All Results (with spread operator): $allResults');
-
-  } on FormatException {
-    print('Invalid number format! Please enter valid digits.');
-  } catch (e) {
-    // EXCEPTION HANDLING
-    print('Error: $e');
-  } finally {
-    print('Calculation complete.');
+    double? result = calc.calculate(parsedNum1, parsedNum2, operator);
+    print('Result: $parsedNum1 $operator $parsedNum2 = $result');
   }
-
 }
