@@ -31,9 +31,9 @@ class Calculator {
 }
 
 void main() async {
-  /* Demonstrating Futures & async/await
+  // Demonstrating Futures & async/await
   await Future.delayed(Duration(milliseconds: 300));
-  print('=== Simple Dart Calculator ===');*/
+  print('=== Simple Dart Calculator ===');
 
   Calculator calc = Calculator();
 
@@ -89,4 +89,5 @@ void main() async {
   } finally {
     print('Calculation complete.');
   }
+
 }
